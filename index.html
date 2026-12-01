@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BabuMastana — RDVV MBA Previous Year Papers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Fixed Single Background Image -->
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <!-- Top Navigation -->
+    <header class="navbar">
+      <a href="#top" class="brand" id="brandHome" aria-label="BabuMastana home">
+        <span class="brand-text">BabuMastana</span>
+        <svg class="brand-star" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="12" y1="2.5" x2="12" y2="21.5" />
+            <line x1="2.5" y1="12" x2="21.5" y2="12" />
+            <line x1="5.28" y1="5.28" x2="18.72" y2="18.72" />
+            <line x1="18.72" y1="5.28" x2="5.28" y2="18.72" />
+          </g>
+        </svg>
+      </a>
+
+      <nav class="nav-links" aria-label="Site information">
+        <button class="nav-link" data-info="about">About Us,</button>
+        <button class="nav-link" data-info="feedback">Feedback</button>
+      </nav>
+
+      <div class="nav-right">
+        <button class="nav-cta-link" id="openSubmitBtn">Submit PYQ</button>
+        <button class="hamburger" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <button class="mobile-menu-link" data-open-sem="all">Browse PYQs</button>
+      <button class="mobile-menu-link" id="mobileSyllabusBtn">RDVV Syllabus</button>
+      <button class="mobile-menu-link" data-info="about">About Us</button>
+      <button class="mobile-menu-link" data-info="feedback">Feedback</button>
+      <button class="mobile-menu-link mobile-menu-link--accent" id="mobileSubmitBtn">Submit PYQ</button>
+    </div>
+
+    <!-- Main Hero -->
+    <main class="hero">
+      <section class="hero-content" aria-label="RDVV MBA PYQ Search">
+        <div class="hero-copy">
+          <p class="intro-soft">
+            <span class="intro-tag">RDVV Jabalpur · MBA Exam Vault</span><br />
+            Curated Previous Year Question Papers
+          </p>
+          <h1 class="intro-sharp">
+            Skip the chaos. Master the pattern.<br />
+            Every semester, one click away.
+          </h1>
+        </div>
+
+        <!-- Instant Hero Search -->
+        <form class="hero-search" id="heroSearchForm" role="search">
+          <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6" />
+            <path d="M13.5 13.5L17.2 17.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            id="heroSearchInput"
+            class="hero-search-input"
+            placeholder="Search subject or code (e.g. MS-101, Finance, OB)..."
+            autocomplete="off"
+          />
+          <button type="submit" class="hero-search-btn">Find</button>
+        </form>
+
+        <div class="cta-grid" role="group" aria-label="Semester quick access">
+          <button class="pill pill--solid" data-open-sem="1">Semester 1</button>
+          <button class="pill pill--solid" data-open-sem="2">Semester 2</button>
+          <button class="pill pill--solid" data-open-sem="3">Semester 3</button>
+          <button class="pill pill--solid" data-open-sem="4">Semester 4</button>
+          <button class="pill pill--solid" data-open-sem="all">All Papers</button>
+          <button class="pill pill--solid" id="heroSyllabusBtn" type="button">RDVV Syllabus</button>
+          <button class="pill pill--outline" id="heroSubmitBtn" type="button">Submit PYQ</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Frosted Paper Finder Drawer (Desktop Left/Center, Mobile Full) -->
+    <aside class="pyq-drawer" id="pyqDrawer" aria-hidden="true" aria-label="RDVV MBA Question Papers">
+      <div class="drawer-header">
+        <div>
+          <p class="drawer-kicker">Rani Durgavati Vishwavidyalaya · MBA</p>
+          <h2 class="drawer-title" id="drawerTitle">Question Paper Archive</h2>
+        </div>
+        <div class="drawer-header-right">
+          <span class="paper-count" id="paperCount">0 subjects</span>
+          <button class="drawer-close" id="drawerClose" aria-label="Close paper archive">&times;</button>
+        </div>
+      </div>
+
+      <!-- Drawer Search + Filters -->
+      <div class="drawer-controls">
+        <div class="drawer-mode-switch" id="drawerModeSwitch" role="tablist" aria-label="Archive view">
+          <button class="mode-tab is-active" data-view="papers" role="tab" aria-selected="true">PYQ Papers</button>
+          <button class="mode-tab" data-view="syllabus" role="tab" aria-selected="false">MBA Syllabus</button>
+        </div>
+
+        <div class="drawer-search-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6" />
+            <path d="M13.5 13.5L17.2 17.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            id="drawerSearchInput"
+            class="drawer-search-input"
+            placeholder="Filter by subject name or paper code..."
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Semester Tabs -->
+        <div class="filter-tabs" id="semTabs" role="tablist" aria-label="Semester">
+          <button class="tab-chip is-active" data-sem="all" role="tab">All</button>
+          <button class="tab-chip" data-sem="1" role="tab">Sem 1</button>
+          <button class="tab-chip" data-sem="2" role="tab">Sem 2</button>
+          <button class="tab-chip" data-sem="3" role="tab">Sem 3</button>
+          <button class="tab-chip" data-sem="4" role="tab">Sem 4</button>
+        </div>
+
+        <!-- Secondary Filters (Year & Specialization) -->
+        <div class="filter-row" id="paperFilterRow">
+          <select id="yearFilter" class="filter-select" aria-label="Filter by year">
+            <option value="all">All Years</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+          </select>
+
+          <select id="specFilter" class="filter-select" aria-label="Filter by specialization">
+            <option value="all">All Tracks</option>
+            <option value="Core">Core</option>
+            <option value="Finance">Finance</option>
+            <option value="Marketing">Marketing</option>
+            <option value="HR">HR</option>
+            <option value="IT">IT</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Scrollable Subject List -->
+      <div class="paper-list" id="paperList"></div>
+    </aside>
+
+    <!-- Unified Modal (Submit Paper / About Us / Feedback) -->
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" aria-label="Close dialog">&times;</button>
+        <p class="modal-kicker" id="modalKicker">RDVV Jabalpur · MBA</p>
+        <h2 class="modal-title" id="modalTitle">Submit a Question Paper</h2>
+        <p class="modal-body" id="modalBody">
+          Have an RDVV MBA question paper PDF? Paste a Google Drive link or paper details below to contribute it to the archive.
+        </p>
+
+        <!-- Info Panel (About Us) -->
+        <div class="modal-info" id="modalInfo" hidden>
+          <ul class="modal-info-list" id="modalInfoList"></ul>
+          <div class="modal-actions">
+            <button type="button" class="pill pill--solid" id="modalBrowseBtn">Browse All Papers</button>
+          </div>
+        </div>
+
+        <!-- Submit PYQ Form -->
+        <form class="modal-form" id="modalForm">
+          <div class="modal-row">
+            <select class="modal-input" id="reqSemester" required>
+              <option value="Semester 1">Semester 1</option>
+              <option value="Semester 2">Semester 2</option>
+              <option value="Semester 3">Semester 3</option>
+              <option value="Semester 4">Semester 4</option>
+            </select>
+            <input type="text" class="modal-input" id="reqYear" placeholder="Year (e.g. 2024)" required />
+          </div>
+          <input type="text" class="modal-input" id="reqSubject" placeholder="Subject name & code (e.g. MS-103 Accounting)" required />
+          <textarea class="modal-textarea" id="reqNote" rows="3" placeholder="Paste Google Drive PDF link or any extra notes..." required></textarea>
+          <div class="modal-actions">
+            <button type="submit" class="pill pill--solid">Submit Paper</button>
+          </div>
+        </form>
+
+        <!-- Feedback Form -->
+        <form class="modal-form" id="feedbackForm" hidden>
+          <div class="modal-row">
+            <input type="text" class="modal-input" id="fbName" placeholder="Your name (optional)" />
+            <select class="modal-input" id="fbTopic">
+              <option value="Suggestion">Suggestion</option>
+              <option value="Broken Link">Broken / Wrong PDF</option>
+              <option value="Missing Subject">Missing Subject</option>
+              <option value="General">General Feedback</option>
+            </select>
+          </div>
+          <textarea class="modal-textarea" id="fbMessage" rows="3" placeholder="Share your feedback or tell us how we can improve BabuMastana..." required></textarea>
+          <div class="modal-actions">
+            <button type="submit" class="pill pill--solid">Send Feedback</button>
+          </div>
+        </form>
+
+        <div class="modal-success" id="modalSuccess" hidden>
+          <p id="modalSuccessText">Submitted! You can also attach PDFs directly inside the <code>papers/</code> folder and link them in <code>app.js</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
